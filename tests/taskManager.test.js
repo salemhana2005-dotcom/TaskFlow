@@ -96,3 +96,16 @@ test("Modify a task title", () => {
     assert.equal(tasks[0].title, "New title");
 });
 
+/* Test 7: Remove extra spaces from task title */
+
+test("Trim spaces from task title", () => {
+
+    const tasks = TaskManager.addTask(
+        [],
+        "   Study JavaScript   ",
+        "High",
+        7
+    );
+
+    assert.equal(tasks[0].title, "Study JavaScript");
+});
