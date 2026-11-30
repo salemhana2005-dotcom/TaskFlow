@@ -1,4 +1,3 @@
-
 "use strict";
 
 (function (root) {
@@ -17,12 +16,19 @@
         ];
     }
 
-    function toggleTask(tasks, id) {
+    // Shared helper to update a task by its ID
+    function updateTaskById(tasks, id, updateFunction) {
         return tasks.map(task =>
             task.id === id
-                ? { ...task, completed: !task.completed }
+                ? { ...task, ...updateFunction(task) }
                 : task
         );
+    }
+
+    function toggleTask(tasks, id) {
+        return updateTaskById(tasks, id, task => ({
+            completed: !task.completed
+        }));
     }
 
     function deleteTask(tasks, id) {
@@ -32,11 +38,9 @@
     function updateTask(tasks, id, newTitle) {
         if (!newTitle || !newTitle.trim()) return tasks;
 
-        return tasks.map(task =>
-            task.id === id
-                ? { ...task, title: newTitle.trim() }
-                : task
-        );
+        return updateTaskById(tasks, id, () => ({
+            title: newTitle.trim()
+        }));
     }
 
     const TaskManager = {
